@@ -7,6 +7,11 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    overflow-x: clip;
   }
 
   ::-webkit-scrollbar {
@@ -28,9 +33,18 @@
     @apply font-sans bg-[#f8fafc] text-slate-700 antialiased text-[14px] leading-relaxed dark:bg-[#090d16] dark:text-slate-200 selection:bg-blue-600 selection:text-white;
   }
 
-  h1 { @apply font-heading font-bold text-2xl text-slate-900 dark:text-white mb-3 tracking-tight; }
-  h2 { @apply font-heading font-bold text-xl text-slate-900 dark:text-white mb-2 tracking-tight; }
-  h3 { @apply font-heading font-bold text-lg text-slate-900 dark:text-white mb-2 tracking-tight; }
+  /* Tránh iOS tự động zoom khi chạm vào ô input có font-size < 16px */
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  h1 { @apply font-heading font-bold text-xl sm:text-2xl text-slate-900 dark:text-white mb-3 tracking-tight; }
+  h2 { @apply font-heading font-bold text-lg sm:text-xl text-slate-900 dark:text-white mb-2 tracking-tight; }
+  h3 { @apply font-heading font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-2 tracking-tight; }
   h4 { @apply font-heading font-bold text-[15px] text-slate-900 dark:text-white mb-1; }
 }
 
@@ -39,26 +53,27 @@
      LAYOUT CHUẨN FMATH12
      ========================================= */
   .page-container {
-    @apply flex flex-col h-[calc(100vh-76px)] w-full bg-[#f8fafc] dark:bg-[#090d16] overflow-hidden;
+    @apply flex flex-col h-[calc(100dvh-64px)] md:h-[calc(100dvh-76px)] w-full bg-[#f8fafc] dark:bg-[#090d16] overflow-hidden;
   }
 
   .page-content {
-    @apply flex-1 overflow-y-auto p-4 md:p-8 pb-24 md:pb-8;
+    @apply flex-1 overflow-y-auto p-3.5 sm:p-5 md:p-8 pb-24 md:pb-8;
+    -webkit-overflow-scrolling: touch;
   }
 
   .page-header {
-    @apply text-2xl md:text-3xl font-extrabold font-heading text-slate-900 dark:text-white mb-2 flex items-center gap-3 tracking-tight;
+    @apply text-xl sm:text-2xl md:text-3xl font-extrabold font-heading text-slate-900 dark:text-white mb-2 flex items-center gap-2.5 sm:gap-3 tracking-tight;
   }
 
   .page-subtitle {
-    @apply text-slate-500 dark:text-slate-400 text-[14px] mb-6 font-medium;
+    @apply text-slate-500 dark:text-slate-400 text-[13.5px] sm:text-[14px] mb-5 sm:mb-6 font-medium;
   }
 
   /* =========================================
      KHUNG CARD CHUẨN FMATH12 (TỐI ƯU HIỆU NĂNG)
      ========================================= */
   .flat-card {
-    @apply bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-[0_2px_12px_-2px_rgba(15,23,42,0.04)] transition-all duration-150;
+    @apply bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-[0_2px_12px_-2px_rgba(15,23,42,0.04)] transition-all duration-150;
   }
   
   .flat-card-interactive {
@@ -271,4 +286,40 @@
   background-color: #0f172a;
   color: #f1f5f9;
   border-color: #334155;
+}
+
+/* =========================================
+   MOBILE SAFE AREA & MATH FORMULA RESPONSIVE
+   ========================================= */
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.h-safe-area-inset-bottom {
+  height: env(safe-area-inset-bottom, 0px);
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+.katex {
+  max-width: 100%;
+}
+
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px) {
+  .katex {
+    font-size: 1.02em;
+  }
 }

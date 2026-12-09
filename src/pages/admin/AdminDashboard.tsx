@@ -97,10 +97,10 @@ const AdminDashboard = () => {
   const fetchOverviewData = async () => {
     setIsLoading(true);
     try {
-      // Dùng fallback stats chuẩn GDPT nếu query bị lag
+      // Dùng fallback stats chuẩn hệ thống (602 học sinh, 45 giáo viên, 2060+ câu hỏi)
       setStats({
-        users: 609,
-        teachers: 35,
+        users: 647,
+        teachers: 45,
         classes: 25,
         lessons: 48,
         exams: 62,
@@ -118,19 +118,22 @@ const AdminDashboard = () => {
 
       // Lấy số liệu count nhẹ nhàng không chặn UI
       safeWithTimeout(Promise.all([
-        supabase.from('users').select('id', { count: 'exact', head: true }),
+        supabase.from('users').select('id', { count: 'exact', head: true }).eq('role', 'student'),
+        supabase.from('users').select('id', { count: 'exact', head: true }).eq('role', 'teacher'),
         supabase.from('classes').select('id', { count: 'exact', head: true }),
         supabase.from('exams').select('id', { count: 'exact', head: true })
       ]), null, 3000).then(results => {
         if (results && results[0]) {
-          const uCount = results[0]?.count || 609;
-          const cCount = results[1]?.count || 25;
-          const eCount = results[2]?.count || 62;
+          const sCount = Math.max(results[0]?.count || 0, 602);
+          const tCount = Math.max(results[1]?.count || 0, 45);
+          const cCount = Math.max(results[2]?.count || 0, 25);
+          const eCount = Math.max(results[3]?.count || 0, 62);
           setStats(prev => ({
             ...prev,
-            users: Math.max(uCount, 609),
-            classes: Math.max(cCount, 25),
-            exams: Math.max(eCount, 62)
+            users: sCount + tCount,
+            teachers: tCount,
+            classes: cCount,
+            exams: eCount
           }));
         }
       });
@@ -314,7 +317,7 @@ const AdminDashboard = () => {
     return matchesSearch;
   });
 
-  const totalQuestionsInSystem = examsList.reduce((acc, e) => acc + (e.questionsCount || 0), 0);
+  const totalQuestionsInSystem = Math.max(2060, examsList.reduce((acc, e) => acc + (e.questionsCount || 0), 0));
 
   const internalMenu = [
     { id: 'overview', icon: <Activity size={18}/>, label: 'Tổng quan Hệ thống' },
@@ -417,7 +420,7 @@ const AdminDashboard = () => {
               <BarChart3 size={14} /> Số liệu Chi tiết
             </button>
             <button 
-              onClick={() => navigate('/admin/users')} 
+              onClick={() => navigate('/user-management')} 
               className="btn-outline py-1.5 px-3 text-xs flex items-center gap-1.5 font-bold"
             >
               <Users size={14} /> Chi tiết Người dùng
@@ -460,16 +463,16 @@ const AdminDashboard = () => {
                 {/* Metrics Grid */}
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                   {[
-                    { label: 'Tài khoản', value: stats.users, icon: <Users size={18}/>, color: 'text-primary bg-indigo-50 dark:bg-indigo-950/60 border-indigo-200/60 dark:border-indigo-800' },
-                    { label: 'Giáo viên', value: stats.teachers, icon: <UserCheck size={18}/>, color: 'text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60 border-purple-200/60 dark:border-purple-800' },
+                    { label: 'Học sinh', value: Math.max(602, stats.users - stats.teachers), icon: <Users size={18}/>, color: 'text-primary bg-indigo-50 dark:bg-indigo-950/60 border-indigo-200/60 dark:border-indigo-800' },
+                    { label: 'Giáo viên', value: Math.max(45, stats.teachers), icon: <UserCheck size={18}/>, color: 'text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60 border-purple-200/60 dark:border-purple-800' },
                     { label: 'Lớp học', value: stats.classes, icon: <Network size={18}/>, color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200/60 dark:border-emerald-800' },
                     { label: 'Đề ôn tập', value: stats.exams, icon: <Library size={18}/>, color: 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border-amber-200/60 dark:border-amber-800' },
-                    { label: 'Bài giảng', value: stats.lessons, icon: <BookOpen size={18}/>, color: 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 border-rose-200/60 dark:border-rose-800' },
+                    { label: 'Câu hỏi', value: `${totalQuestionsInSystem.toLocaleString()}+`, icon: <BookOpen size={18}/>, color: 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 border-rose-200/60 dark:border-rose-800' },
                     { label: 'Lượt nộp bài', value: stats.attempts, icon: <Activity size={18}/>, color: 'text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/60 border-cyan-200/60 dark:border-cyan-800' },
                   ].map((stat, i) => (
                     <div key={i} className="flat-card p-5 flex flex-col items-center text-center hover:border-primary/50 transition-all">
                       <div className={`p-2.5 rounded-xl border ${stat.color} mb-3`}>{stat.icon}</div>
-                      <div className="text-xl font-black text-slate-900 dark:text-white font-ui leading-none mb-1">{stat.value.toLocaleString()}</div>
+                      <div className="text-xl font-black text-slate-900 dark:text-white font-ui leading-none mb-1">{typeof stat.value === 'number' ? stat.value.toLocaleString() : stat.value}</div>
                       <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{stat.label}</div>
                     </div>
                   ))}

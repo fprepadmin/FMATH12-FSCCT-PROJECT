@@ -43,7 +43,7 @@ const LandingPage = () => {
   };
 
   return (
-    <div className="min-h-screen relative font-sans text-slate-800 dark:text-slate-100 bg-[#f8fafc] dark:bg-[#090d16] overflow-x-hidden selection:bg-indigo-500 selection:text-white transition-colors duration-300">
+    <div className="min-h-screen relative font-sans text-slate-800 dark:text-slate-100 bg-[#f8fafc] dark:bg-[#090d16] overflow-x-clip selection:bg-indigo-500 selection:text-white transition-colors duration-300">
       
       {/* ========================================================================= */}
       {/* 1. AMBIENT AURA BACKGROUND LIGHTS                                         */}
@@ -62,29 +62,29 @@ const LandingPage = () => {
       {/* ========================================================================= */}
       {/* 2. FLOATING NAVIGATION BAR                                                */}
       {/* ========================================================================= */}
-      <header className="fixed top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-7xl px-5 sm:px-7 py-3.5 rounded-2xl flex justify-between items-center z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-white/90 dark:border-slate-800/90 shadow-[0_10px_35px_-5px_rgba(15,23,42,0.08)] dark:shadow-[0_10px_35px_-5px_rgba(0,0,0,0.5)] transition-all">
+      <header className="fixed top-2.5 sm:top-4 left-1/2 -translate-x-1/2 w-[94%] sm:w-[92%] max-w-7xl px-3.5 sm:px-7 py-2.5 sm:py-3.5 rounded-2xl flex justify-between items-center z-50 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border border-white/90 dark:border-slate-800/90 shadow-[0_10px_35px_-5px_rgba(15,23,42,0.08)] dark:shadow-[0_10px_35px_-5px_rgba(0,0,0,0.5)] transition-all">
         {/* Brand / Logo */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <button 
-            className="lg:hidden text-slate-700 dark:text-slate-200 hover:text-indigo-600 p-1 rounded-lg"
+            className="lg:hidden w-9 h-9 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-indigo-600 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors active:scale-95"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Menu"
           >
-            {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            {isMobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
           
-          <Link to="/" className="flex items-center gap-2.5 group">
+          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 group">
             <div className="relative">
               <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-blue-500 via-sky-400 to-cyan-400 opacity-70 blur-xs group-hover:opacity-100 transition-opacity"></div>
-              <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 via-sky-600 to-blue-800 text-white flex items-center justify-center font-bold text-lg shadow-md">
+              <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-blue-600 via-sky-600 to-blue-800 text-white flex items-center justify-center font-bold text-base sm:text-lg shadow-md">
                 <span className="font-heading">∑</span>
               </div>
             </div>
             <div className="flex flex-col">
-              <span className="text-xl md:text-2xl font-black font-heading tracking-tight text-slate-950 dark:text-white leading-none">
+              <span className="text-lg sm:text-xl md:text-2xl font-black font-heading tracking-tight text-slate-950 dark:text-white leading-none">
                 FMATH<span className="bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-500 bg-clip-text text-transparent">12</span>
               </span>
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 tracking-wider font-heading uppercase">
+              <span className="text-[9px] sm:text-[10px] font-bold text-slate-500 dark:text-slate-400 tracking-wider font-heading uppercase">
                 GDPT 2018
               </span>
             </div>
@@ -101,10 +101,10 @@ const LandingPage = () => {
         </nav>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <button
             onClick={toggleDark}
-            className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-indigo-600 transition-all active:scale-95"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-indigo-600 transition-all active:scale-95"
             aria-label="Đổi giao diện"
           >
             {isDark ? <Sun size={17} className="text-amber-400" /> : <Moon size={17} />}
@@ -112,7 +112,7 @@ const LandingPage = () => {
 
           <Link 
             to="/login" 
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 via-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white px-4 sm:px-5 py-2.5 rounded-xl text-[13.5px] font-bold font-heading shadow-md shadow-indigo-600/25 hover:shadow-indigo-600/40 hover:-translate-y-0.5 active:scale-95 transition-all"
+            className="inline-flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-indigo-600 via-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-[13px] sm:text-[13.5px] font-bold font-heading shadow-md shadow-indigo-600/25 hover:shadow-indigo-600/40 hover:-translate-y-0.5 active:scale-95 transition-all"
           >
             <LogIn size={15} /> 
             <span className="hidden sm:inline">Vào học ngay</span>
@@ -123,47 +123,53 @@ const LandingPage = () => {
 
       {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 w-[92%] bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl p-6 rounded-2xl shadow-2xl z-40 flex flex-col gap-3 border border-slate-200 dark:border-slate-800 animate-in fade-in zoom-in-95 lg:hidden">
-          <a href="#features" onClick={() => setIsMobileMenuOpen(false)} className="font-heading font-bold text-slate-800 dark:text-white hover:text-indigo-600 py-1.5 flex items-center justify-between">
-            Tính năng nổi bật <ArrowRight size={15} className="text-slate-400" />
-          </a>
-          <a href="#ai-tutor" onClick={() => setIsMobileMenuOpen(false)} className="font-heading font-bold text-slate-800 dark:text-white hover:text-indigo-600 py-1.5 flex items-center justify-between">
-            FMATH12 AI Tutor <ArrowRight size={15} className="text-slate-400" />
-          </a>
-          <a href="#curriculum" onClick={() => setIsMobileMenuOpen(false)} className="font-heading font-bold text-slate-800 dark:text-white hover:text-indigo-600 py-1.5 flex items-center justify-between">
-            Chuyên đề Toán 12 <ArrowRight size={15} className="text-slate-400" />
-          </a>
-          <a href="#roadmap" onClick={() => setIsMobileMenuOpen(false)} className="font-heading font-bold text-slate-800 dark:text-white hover:text-indigo-600 py-1.5 flex items-center justify-between">
-            Lộ trình 9+ <ArrowRight size={15} className="text-slate-400" />
-          </a>
-          <a href="#faq" onClick={() => setIsMobileMenuOpen(false)} className="font-heading font-bold text-slate-800 dark:text-white hover:text-indigo-600 py-1.5 flex items-center justify-between">
-            Hỏi đáp <ArrowRight size={15} className="text-slate-400" />
-          </a>
-          <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
-            <Link to="/login" className="btn-primary w-full py-3 text-center justify-center font-heading">
-              Đăng nhập / Bắt đầu ngay
-            </Link>
+        <>
+          <div
+            className="fixed inset-0 bg-slate-950/35 backdrop-blur-xs z-40 lg:hidden"
+            onClick={() => setIsMobileMenuOpen(false)}
+          />
+          <div className="fixed top-[68px] left-1/2 -translate-x-1/2 w-[94%] bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl p-5 rounded-2xl shadow-2xl z-50 flex flex-col gap-2 border border-slate-200 dark:border-slate-800 animate-in fade-in zoom-in-95 lg:hidden">
+            <a href="#features" onClick={() => setIsMobileMenuOpen(false)} className="font-heading font-bold text-slate-800 dark:text-white hover:text-indigo-600 py-2.5 px-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 flex items-center justify-between">
+              Tính năng nổi bật <ArrowRight size={15} className="text-slate-400" />
+            </a>
+            <a href="#ai-tutor" onClick={() => setIsMobileMenuOpen(false)} className="font-heading font-bold text-slate-800 dark:text-white hover:text-indigo-600 py-2.5 px-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 flex items-center justify-between">
+              FMATH12 AI Tutor <ArrowRight size={15} className="text-slate-400" />
+            </a>
+            <a href="#curriculum" onClick={() => setIsMobileMenuOpen(false)} className="font-heading font-bold text-slate-800 dark:text-white hover:text-indigo-600 py-2.5 px-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 flex items-center justify-between">
+              Chuyên đề Toán 12 <ArrowRight size={15} className="text-slate-400" />
+            </a>
+            <a href="#roadmap" onClick={() => setIsMobileMenuOpen(false)} className="font-heading font-bold text-slate-800 dark:text-white hover:text-indigo-600 py-2.5 px-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 flex items-center justify-between">
+              Lộ trình 9+ <ArrowRight size={15} className="text-slate-400" />
+            </a>
+            <a href="#faq" onClick={() => setIsMobileMenuOpen(false)} className="font-heading font-bold text-slate-800 dark:text-white hover:text-indigo-600 py-2.5 px-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 flex items-center justify-between">
+              Hỏi đáp <ArrowRight size={15} className="text-slate-400" />
+            </a>
+            <div className="pt-2.5 mt-1 border-t border-slate-100 dark:border-slate-800">
+              <Link to="/login" onClick={() => setIsMobileMenuOpen(false)} className="btn-primary w-full py-3 text-center justify-center font-heading">
+                Đăng nhập / Bắt đầu ngay
+              </Link>
+            </div>
           </div>
-        </div>
+        </>
       )}
 
       {/* ========================================================================= */}
       {/* 3. HERO SECTION                                                           */}
       {/* ========================================================================= */}
-      <section className="relative z-10 container mx-auto px-5 sm:px-6 pt-32 sm:pt-36 md:pt-40 pb-16 sm:pb-24 max-w-7xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <section className="relative z-10 container mx-auto px-4 sm:px-6 pt-24 sm:pt-36 md:pt-40 pb-14 sm:pb-24 max-w-7xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           
           {/* Left Column: Headlines & CTAs */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-7 text-center lg:text-left">
+          <div className="lg:col-span-7 space-y-5 sm:space-y-7 text-center lg:text-left">
             
             {/* Tag badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50/90 dark:bg-indigo-950/70 border border-indigo-200/80 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-bold font-heading shadow-sm">
-              <Sparkles size={14} className="text-indigo-600 dark:text-indigo-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-indigo-50/90 dark:bg-indigo-950/70 border border-indigo-200/80 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-[11px] sm:text-xs font-bold font-heading shadow-sm">
+              <Sparkles size={13} className="text-indigo-600 dark:text-indigo-400 animate-pulse shrink-0" />
               <span>FMATH12 2.0 • Kỷ Nguyên Học Toán Thích Ứng 2026</span>
             </div>
 
             {/* Main Headline (Raleway Display) */}
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.8rem] font-black font-raleway text-slate-950 dark:text-white leading-[1.12] tracking-tight">
+            <h1 className="text-[2rem] sm:text-5xl lg:text-[3.8rem] font-black font-raleway text-slate-950 dark:text-white leading-[1.15] tracking-tight">
               Khai Phóng Trí Tuệ <br className="hidden sm:block" />
               Toán Học 12 Cùng <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 font-raleway">
@@ -172,22 +178,22 @@ const LandingPage = () => {
             </h1>
 
             {/* Subtitle (Be Vietnam Pro) */}
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-sans font-normal">
+            <p className="text-[14.5px] sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-sans font-normal">
               Nền tảng tự học và luyện thi Toán 12 đột phá: Kết hợp trợ giảng AI đa bước, bản đồ năng lực 7 chuyên đề và kho đề phân loại chuẩn cấu trúc Bộ GD&ĐT mới nhất — giúp bạn học sâu bản chất, làm chủ phản xạ và bứt phá điểm 9+.
             </p>
 
             {/* CTA Action Buttons */}
-            <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-3.5 pt-2">
+            <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-3 sm:gap-3.5 pt-1 sm:pt-2">
               <Link 
                 to="/login" 
-                className="btn-primary py-3.5 sm:py-4 px-8 text-[15px] font-bold font-heading shadow-xl shadow-indigo-600/30 hover:shadow-indigo-600/40 hover:-translate-y-0.5 active:scale-95 transition-all rounded-xl flex items-center justify-center gap-2 group"
+                className="btn-primary py-3.5 sm:py-4 px-7 sm:px-8 text-[15px] font-bold font-heading shadow-xl shadow-indigo-600/30 hover:shadow-indigo-600/40 hover:-translate-y-0.5 active:scale-95 transition-all rounded-xl flex items-center justify-center gap-2 group"
               >
                 <span>Bắt đầu học miễn phí</span>
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </Link>
               <a 
                 href="#curriculum" 
-                className="btn-outline py-3.5 sm:py-4 px-7 text-[15px] font-semibold font-heading rounded-xl hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center gap-2"
+                className="btn-outline py-3.5 sm:py-4 px-6 sm:px-7 text-[15px] font-semibold font-heading rounded-xl hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center gap-2"
               >
                 <BookOpen size={17} />
                 <span>Khám phá 7 chuyên đề</span>
@@ -195,18 +201,22 @@ const LandingPage = () => {
             </div>
 
             {/* Key Trust Metrics (Raleway Numbers) */}
-            <div className="pt-6 border-t border-slate-200/70 dark:border-slate-800/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
-              <div className="text-left">
-                <div className="text-2xl sm:text-3xl font-black font-raleway text-slate-900 dark:text-white">100%</div>
-                <div className="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 font-sans mt-0.5">Chuẩn đề Bộ GD 2025</div>
+            <div className="pt-5 sm:pt-6 border-t border-slate-200/70 dark:border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto lg:mx-0">
+              <div className="text-center lg:text-left">
+                <div className="text-xl sm:text-3xl font-black font-raleway text-cyan-600 dark:text-cyan-400">2.060+</div>
+                <div className="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 font-sans mt-0.5">Câu hỏi chuẩn đề mới</div>
               </div>
-              <div className="text-left">
-                <div className="text-2xl sm:text-3xl font-black font-raleway text-indigo-600 dark:text-indigo-400">24/7</div>
+              <div className="text-center lg:text-left">
+                <div className="text-xl sm:text-3xl font-black font-raleway text-slate-900 dark:text-white">602</div>
+                <div className="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 font-sans mt-0.5">Tài khoản Học sinh</div>
+              </div>
+              <div className="text-center lg:text-left">
+                <div className="text-xl sm:text-3xl font-black font-raleway text-purple-600 dark:text-purple-400">45</div>
+                <div className="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 font-sans mt-0.5">Tài khoản Giáo viên</div>
+              </div>
+              <div className="text-center lg:text-left">
+                <div className="text-xl sm:text-3xl font-black font-raleway text-indigo-600 dark:text-indigo-400">24/7</div>
                 <div className="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 font-sans mt-0.5">FMATH12 AI Trợ giảng</div>
-              </div>
-              <div className="text-left">
-                <div className="text-2xl sm:text-3xl font-black font-raleway text-cyan-600 dark:text-cyan-400">10k+</div>
-                <div className="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 font-sans mt-0.5">Câu hỏi phân dạng</div>
               </div>
             </div>
 
@@ -219,20 +229,20 @@ const LandingPage = () => {
             <div className="absolute -inset-2 bg-gradient-to-tr from-indigo-500/25 via-purple-500/20 to-cyan-500/25 rounded-3xl blur-2xl -z-10"></div>
             
             {/* Showcase Main Container */}
-            <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-2xl overflow-hidden transition-all">
+            <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-2xl overflow-hidden transition-all">
               
               {/* Interactive Tabs Header */}
-              <div className="p-3 bg-slate-50/90 dark:bg-slate-850/90 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-1.5">
-                <div className="flex items-center gap-1">
+              <div className="p-2.5 sm:p-3 bg-slate-50/90 dark:bg-slate-850/90 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+                <div className="hidden sm:flex items-center gap-1 shrink-0">
                   <div className="w-3 h-3 rounded-full bg-rose-400/80"></div>
                   <div className="w-3 h-3 rounded-full bg-amber-400/80"></div>
                   <div className="w-3 h-3 rounded-full bg-emerald-400/80"></div>
                 </div>
 
-                <div className="flex items-center gap-1 bg-slate-200/70 dark:bg-slate-800 p-0.5 rounded-xl text-xs font-heading font-semibold">
+                <div className="flex flex-1 sm:flex-initial items-center gap-1 bg-slate-200/70 dark:bg-slate-800 p-0.5 rounded-xl text-[11px] sm:text-xs font-heading font-semibold">
                   <button 
                     onClick={() => setActiveHeroTab('ai')}
-                    className={`px-3 py-1.5 rounded-lg transition-all ${
+                    className={`flex-1 sm:flex-initial px-2 sm:px-3 py-1.5 rounded-lg transition-all whitespace-nowrap ${
                       activeHeroTab === 'ai' 
                         ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-white shadow-xs' 
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
@@ -242,29 +252,29 @@ const LandingPage = () => {
                   </button>
                   <button 
                     onClick={() => setActiveHeroTab('mastery')}
-                    className={`px-3 py-1.5 rounded-lg transition-all ${
+                    className={`flex-1 sm:flex-initial px-2 sm:px-3 py-1.5 rounded-lg transition-all whitespace-nowrap ${
                       activeHeroTab === 'mastery' 
                         ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-white shadow-xs' 
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
                     }`}
                   >
-                    Bản đồ năng lực
+                    Năng lực
                   </button>
                   <button 
                     onClick={() => setActiveHeroTab('streak')}
-                    className={`px-3 py-1.5 rounded-lg transition-all ${
+                    className={`flex-1 sm:flex-initial px-2 sm:px-3 py-1.5 rounded-lg transition-all whitespace-nowrap ${
                       activeHeroTab === 'streak' 
                         ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-white shadow-xs' 
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
                     }`}
                   >
-                    Streak & Bảng vàng
+                    Streak & Top
                   </button>
                 </div>
               </div>
 
               {/* Showcase Body Content Based on Tab */}
-              <div className="p-6 space-y-5 min-h-[360px] flex flex-col justify-between">
+              <div className="p-4 sm:p-6 space-y-4 sm:space-y-5 min-h-[320px] sm:min-h-[360px] flex flex-col justify-between">
                 
                 {activeHeroTab === 'ai' && (
                   <div className="space-y-4 animate-in fade-in duration-300">
@@ -838,7 +848,7 @@ const LandingPage = () => {
               Sẵn Sàng Bứt Phá Điểm 9+ Cùng FMATH12?
             </h2>
             <p className="text-sm sm:text-base opacity-90 leading-relaxed font-sans font-normal">
-              Đăng ký tài khoản ngay hôm nay để nhận bản đồ năng lực cá nhân hóa và khám phá kho 10,000+ câu hỏi luyện thi chuẩn Bộ GD&ĐT hoàn toàn miễn phí.
+              Đăng ký tài khoản ngay hôm nay để nhận bản đồ năng lực cá nhân hóa và khám phá kho 2.060+ câu hỏi luyện thi chuẩn Bộ GD&ĐT hoàn toàn miễn phí.
             </p>
             <div className="pt-2">
               <Link 

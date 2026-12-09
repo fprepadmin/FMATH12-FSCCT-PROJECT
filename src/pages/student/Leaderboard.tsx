@@ -112,8 +112,8 @@ const Leaderboard = () => {
                   <div className="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 font-black font-raleway flex items-center justify-center mb-3 text-sm border border-slate-200 dark:border-slate-700">
                     #2
                   </div>
-                  <div className="w-18 h-18 rounded-full bg-slate-100 dark:bg-slate-800 border-4 border-slate-200 dark:border-slate-700 mb-2.5 overflow-hidden flex items-center justify-center text-slate-400">
-                    {top3[1].avatar_url ? <img src={top3[1].avatar_url} className="w-full h-full object-cover" alt="Ava"/> : <User size={30}/>}
+                  <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 border-4 border-slate-200 dark:border-slate-700 mb-2.5 overflow-hidden flex items-center justify-center text-slate-400">
+                    {top3[1].avatar_url ? <img src={top3[1].avatar_url} referrerPolicy="no-referrer" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} className="w-full h-full object-cover" alt="Ava"/> : <User size={28}/>}
                   </div>
                   <h3 className="font-bold font-heading text-slate-900 dark:text-white text-sm sm:text-base mb-1 line-clamp-1">{top3[1].full_name}</h3>
                   <span className="badge-primary mb-3">Level {top3[1].level || 1}</span>
@@ -129,8 +129,8 @@ const Leaderboard = () => {
                   <div className="w-11 h-11 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3 shadow-sm border border-amber-200/80 dark:border-amber-700">
                     <Trophy size={20} className="animate-bounce" />
                   </div>
-                  <div className="w-22 h-22 rounded-full bg-amber-50 dark:bg-amber-950/40 border-4 border-amber-300 dark:border-amber-500 mb-2.5 overflow-hidden flex items-center justify-center text-amber-500">
-                    {top3[0].avatar_url ? <img src={top3[0].avatar_url} className="w-full h-full object-cover" alt="Ava"/> : <User size={36}/>}
+                  <div className="w-20 h-20 rounded-full bg-amber-50 dark:bg-amber-950/40 border-4 border-amber-300 dark:border-amber-500 mb-2.5 overflow-hidden flex items-center justify-center text-amber-500">
+                    {top3[0].avatar_url ? <img src={top3[0].avatar_url} referrerPolicy="no-referrer" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} className="w-full h-full object-cover" alt="Ava"/> : <User size={34}/>}
                   </div>
                   <h3 className="font-black font-heading text-slate-900 dark:text-white text-base sm:text-lg mb-1 line-clamp-1">{top3[0].full_name}</h3>
                   <span className="badge-warning mb-3">Quán Quân • Level {top3[0].level || 1}</span>
@@ -146,8 +146,8 @@ const Leaderboard = () => {
                   <div className="w-9 h-9 rounded-full bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 font-black font-raleway flex items-center justify-center mb-3 text-sm border border-orange-200 dark:border-orange-700">
                     #3
                   </div>
-                  <div className="w-18 h-18 rounded-full bg-orange-50 dark:bg-orange-950/40 border-4 border-orange-200 dark:border-orange-700 mb-2.5 overflow-hidden flex items-center justify-center text-orange-500">
-                    {top3[2].avatar_url ? <img src={top3[2].avatar_url} className="w-full h-full object-cover" alt="Ava"/> : <User size={30}/>}
+                  <div className="w-16 h-16 rounded-full bg-orange-50 dark:bg-orange-950/40 border-4 border-orange-200 dark:border-orange-700 mb-2.5 overflow-hidden flex items-center justify-center text-orange-500">
+                    {top3[2].avatar_url ? <img src={top3[2].avatar_url} referrerPolicy="no-referrer" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} className="w-full h-full object-cover" alt="Ava"/> : <User size={28}/>}
                   </div>
                   <h3 className="font-bold font-heading text-slate-900 dark:text-white text-sm sm:text-base mb-1 line-clamp-1">{top3[2].full_name}</h3>
                   <span className="badge-warning mb-3">Level {top3[2].level || 1}</span>
@@ -169,7 +169,7 @@ const Leaderboard = () => {
               </div>
               <div className="flex-1 min-w-0 flex items-center gap-3">
                 <div className="w-11 h-11 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden flex items-center justify-center text-slate-400 shrink-0">
-                  {currentUser.avatar_url ? <img src={currentUser.avatar_url} className="w-full h-full object-cover" alt="Me"/> : <User size={20}/>}
+                  {currentUser.avatar_url ? <img src={currentUser.avatar_url} referrerPolicy="no-referrer" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} className="w-full h-full object-cover" alt="Me"/> : <User size={20}/>}
                 </div>
                 <div className="min-w-0">
                   <div className="font-bold font-heading text-slate-900 dark:text-white text-sm flex items-center gap-2 truncate">
@@ -217,7 +217,7 @@ const Leaderboard = () => {
                     </div>
                     
                     <div className="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden flex items-center justify-center text-slate-400 shrink-0">
-                      {user.avatar_url ? <img src={user.avatar_url} className="w-full h-full object-cover" alt="Ava"/> : <User size={16}/>}
+                      {user.avatar_url ? <img src={user.avatar_url} referrerPolicy="no-referrer" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} className="w-full h-full object-cover" alt="Ava"/> : <User size={16}/>}
                     </div>
                     
                     <div className="flex-1 min-w-0">

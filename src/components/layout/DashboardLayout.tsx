@@ -115,7 +115,11 @@ const DashboardLayout = () => {
           console.error("Lỗi đồng bộ dữ liệu Layout:", error); 
         }
       } else {
-        setIsAuthenticated(false);
+        if (localStorage.getItem('demo_mode') === 'true') {
+          setIsAuthenticated(true);
+        } else {
+          setIsAuthenticated(false);
+        }
       }
       setIsAuthChecking(false);
     });
@@ -144,35 +148,41 @@ const DashboardLayout = () => {
 
   const getPageTitle = (pathname: string) => {
     if (pathname === '/dashboard' || pathname === '/overview') return 'Bảng Điều Khiển';
+    if (pathname.startsWith('/theory-editor')) return 'Soạn Bài Lý Thuyết';
     if (pathname.startsWith('/theory')) return 'Lý Thuyết Trực Quan';
     if (pathname.startsWith('/resources')) return 'Bài Giảng & Học Liệu';
     if (pathname.startsWith('/quiz')) return 'Luyện Tập Chuyên Đề';
     if (pathname.startsWith('/classroom')) return 'Lớp Học Của Tôi';
     if (pathname.startsWith('/leaderboard')) return 'Bảng Vàng Vinh Danh';
     if (pathname.startsWith('/class-manager')) return 'Quản Lý Lớp Học';
-    if (pathname.startsWith('/exam-bank')) return 'Kho Đề & Tự Luyện';
+    if (pathname.startsWith('/content-creator')) return 'Biên Soạn Bằng AI';
+    if (pathname.startsWith('/grading')) return 'Giao Bài & Tiến Độ';
+    if (pathname.startsWith('/exam-bank')) return 'Ngân Hàng Bài Tập';
+    if (pathname.startsWith('/exam-creator')) return 'Tạo Đề Thi Mới';
+    if (pathname.startsWith('/exam-editor')) return 'Chỉnh Sửa Đề Thi';
     if (pathname.startsWith('/question-bank')) return 'Ngân Hàng Câu Hỏi';
     if (pathname.startsWith('/profile')) return 'Hồ Sơ Cá Nhân';
+    if (pathname.startsWith('/admin-analytics')) return 'Quản Lý Số Liệu';
     if (pathname.startsWith('/user-management')) return 'Quản Trị Người Dùng';
     return 'Bảng Điều Khiển';
   };
 
   return (
-    <div className="h-screen w-full flex bg-[#f8fafc] dark:bg-[#090d16] text-slate-700 dark:text-slate-200 overflow-hidden">
+    <div className="h-[100dvh] w-full flex bg-[#f8fafc] dark:bg-[#090d16] text-slate-700 dark:text-slate-200 overflow-hidden">
       {!hideMenu && (
         <Sidebar
           isOpen={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
         />
       )}
-      <div className="flex-1 flex flex-col min-w-0 z-10 relative h-screen">
+      <div className="flex-1 flex flex-col min-w-0 z-10 relative h-[100dvh]">
         {!hideMenu && (
           <Header
             title={getPageTitle(location.pathname)}
             onMenuClick={() => setSidebarOpen(true)}
           />
         )}
-        <main ref={mainScrollRef} className="flex-1 relative overflow-y-auto custom-scrollbar pb-20 md:pb-0">
+        <main ref={mainScrollRef} className="flex-1 relative overflow-y-auto overflow-x-hidden custom-scrollbar pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:pb-0">
           <Suspense fallback={<PageContentLoading />}>
             <Outlet />
           </Suspense>

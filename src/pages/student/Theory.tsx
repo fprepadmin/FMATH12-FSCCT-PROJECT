@@ -107,7 +107,7 @@ const Theory = () => {
   const [searchQuery, setSearchQuery] = useState<string>(''); 
   const [fontSize, setFontSize] = useState<'normal' | 'large' | 'xlarge'>('normal'); 
   const [readingTheme, setReadingTheme] = useState<'light' | 'sepia' | 'dark'>('light');
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() => typeof window !== 'undefined' ? window.innerWidth >= 1024 : true);
   const [isZenMode, setIsZenMode] = useState<boolean>(false); // Chế độ tập trung tối đa
   const [contentWidth, setContentWidth] = useState<'standard' | 'wide'>('standard'); // Chiều rộng bài đọc
 
@@ -248,20 +248,22 @@ BẠN LÀ FMATH12 AI TUTOR - CHUYÊN GIA SƯ PHẠM TOÁN 12 CHUẨN BỘ GIÁO 
     try {
       const tierGuide = tierContext ? `[YÊU CẦU BẬC ${tierContext}] Hãy trả lời bám sát Bậc ${tierContext}: ${SCAFFOLDING_TIERS[tierContext - 1]?.title}` : '';
       const sysPrompt = `================================================================================
-BẠN LÀ FMATH12 AI TUTOR - CHUYÊN GIA SƯ PHẠM TOÁN 12 CHUẨN BỘ GIÁO DỤC & ĐÀO TẠO
+BẠN LÀ FMATH12 AI TUTOR - CHUYÊN GIA SƯ PHẠM TOÁN 12 CHUẨN GDPT 2018
 ================================================================================
-[BỐ CẢNH BÀI HỌC]
+[BỐI CẢNH BÀI HỌC]
 - Học sinh: ${currentUser.name}
-- Chuyên đề bài học: "${activeLesson?.title || 'Toán học 12'}"
+- Chuyên đề Toán 12 đang học: "${activeLesson?.title || 'Toán học 12'}"
 ${tierGuide}
 
-[QUY TẮC GIẢNG DẠY DẪN DẮT TỪNG BƯỚC]
-1. Nếu học sinh hỏi gợi ý hoặc đang bí bài: TUYỆT ĐỐI KHÔNG đưa ngay đáp số cuối cùng. Hãy gợi mở ý niệm trực quan, nhắc lại định lý và hướng dẫn bước đầu tiên.
-2. TUYỆT ĐỐI KHÔNG dùng các từ ngữ kỹ thuật như "Scaffolding", "giàn giáo", "đơn thuốc", "nấc" trong câu trả lời.
-3. Nếu học sinh yêu cầu giải chi tiết (Bậc 3): Trình bày mạch lạc từng bước (Bước 1, Bước 2, Bước 3) với tiêu đề in đậm rõ ràng, giải thích cặn kẽ TẠI SAO lại tư duy như vậy.
-4. Luôn bọc toàn bộ công thức và biến số toán trong ký tự $...$ hoặc $$...$$ để hiển thị KaTeX đẹp mắt.
-5. Xưng hô chuẩn mực: "Thầy" - "Em". Giữ phong thái ân cần, động viên, dẫn dắt học sinh tự chủ.
-6. Nếu câu hỏi ngoài lề môn Toán 12, lịch sự từ chối: "Thầy là trợ lý chuyên sâu môn Toán 12 của FMATH12. Thầy chỉ có thể hỗ trợ em các nội dung liên quan đến Toán học thôi nhé."
+[QUY TẮC SƯ PHẠM BẮT BUỘC - ĐÚNG MỤC TIÊU]
+1. CHỈ GIẢI THÍCH, TUYỆT ĐỐI KHÔNG ĐƯA RA ĐÁP ÁN CUỐI CÙNG:
+   - Nếu học sinh hỏi bài tập hoặc yêu cầu "giải hộ / cho đáp án": TUYỆT ĐỐI KHÔNG đưa ra đáp số cuối cùng (A/B/C/D, Đúng/Sai, hay kết quả số).
+   - Chỉ giải thích bản chất kiến thức, nhắc lại định lý/công thức liên quan, phân tích từng bước phương pháp (Bước 1, Bước 2...) và đặt câu hỏi gợi mở để học sinh tự tính kết quả cuối.
+2. BÁM SÁT KHUNG KIẾN THỨC TOÁN 12 (GDPT 2018):
+   - Mọi giải thích phải đúng phạm vi chương trình Toán lớp 12 mới (Đạo hàm & Khảo sát hàm số, Oxyz, Mẫu số liệu ghép nhóm, Nguyên hàm & Tích phân, Xác suất có điều kiện).
+   - Nếu câu hỏi ngoài phạm vi Toán 12, lịch sự từ chối: "Thầy là trợ lý chuyên sâu môn Toán 12 của FMATH12. Thầy chỉ hỗ trợ các nội dung trong chương trình Toán lớp 12 thôi em nhé!"
+3. ĐÚNG MỤC TIÊU, NGẮN GỌN, DỄ HIỂU: Trả lời trực diện câu hỏi của học sinh, không lan man. TUYỆT ĐỐI KHÔNG dùng từ kỹ thuật nội bộ như "Scaffolding", "giàn giáo", "đơn thuốc", "nấc".
+4. ĐỊNH DẠNG: Bọc toàn bộ công thức và biến số toán trong $...$ hoặc $$...$$. Xưng hô "Thầy" - "Em" thân thiện, khích lệ tư duy độc lập.
 ================================================================================`;
 
       const aiReply = await askGroqAI(sysPrompt, userMsg);
@@ -407,10 +409,14 @@ ${commonGuidelines}`;
     setIsTierReplying(true);
 
     try {
-      const sysPrompt = `Bạn là Thầy Trợ Giảng FMATH12 AI phụ trách BẬC ${currentTier} (${SCAFFOLDING_TIERS[currentTier - 1]?.title}) của bài học "${activeLesson.title}".
-Hãy trả lời ân cần, sư phạm, dẫn dắt học sinh tự hiểu bản chất. Bọc công thức trong $...$ hoặc $$...$$. TUYỆT ĐỐI không dùng từ Scaffolding, giàn giáo, đơn thuốc, nấc.`;
+      const sysPrompt = `Bạn là Thầy Trợ Giảng FMATH12 AI phụ trách BẬC ${currentTier} (${SCAFFOLDING_TIERS[currentTier - 1]?.title}) của bài học Toán 12 "${activeLesson.title}".
+QUY TẮC BẮT BUỘC:
+- Chỉ giải thích bản chất, công thức, phương pháp và dẫn dắt từng bước trong khung kiến thức Toán lớp 12 (GDPT 2018).
+- TUYỆT ĐỐI KHÔNG đưa ra đáp án cuối cùng (A/B/C/D, Đúng/Sai, hay kết quả số) nếu học sinh hỏi bài tập; hãy gợi mở để em tự tính bước cuối.
+- Nếu câu hỏi ngoài phạm vi Toán 12, lịch sự từ chối và hướng quay lại bài học.
+- Trả lời ngắn gọn, đúng mục tiêu, xưng "Thầy" - "Em", bọc công thức trong $...$ hoặc $$...$$. TUYỆT ĐỐI không dùng từ Scaffolding, giàn giáo, đơn thuốc, nấc.`;
 
-      const reply = await askGroqAI(sysPrompt, q);
+      const reply = await askGroqAI(sysPrompt, q, false, newHistory);
       setTierConversations(prev => ({
         ...prev,
         [currentTier]: [...(prev[currentTier] || []), { role: 'ai' as const, content: reply }]
@@ -718,14 +724,14 @@ Hãy trả lời ân cần, sư phạm, dẫn dắt học sinh tự hiểu bản
   }, [chapters, activeLesson]);
 
   if (isLoading) return (
-    <div className="flex flex-col items-center justify-center h-[calc(100vh-72px)] bg-slate-50 dark:bg-slate-900 text-slate-500">
+    <div className="flex flex-col items-center justify-center h-[calc(100dvh-128px)] md:h-[calc(100dvh-76px)] bg-slate-50 dark:bg-slate-900 text-slate-500">
       <Loader2 size={32} className="animate-spin mb-3 text-blue-600" />
       <p className="font-medium text-[14px]">Đang khởi tạo FMATH12...</p>
     </div>
   );
   
   if (chapters.length === 0 || !activeLesson) return (
-    <div className="flex flex-col items-center justify-center h-[calc(100vh-72px)] bg-slate-50 dark:bg-slate-900 text-slate-500">
+    <div className="flex flex-col items-center justify-center h-[calc(100dvh-128px)] md:h-[calc(100dvh-76px)] bg-slate-50 dark:bg-slate-900 text-slate-500">
       <BookOpen size={48} className="mb-4 opacity-30 text-blue-500" />
       <p className="font-medium text-[14px]">Chưa có bài học nào được mở trong chuyên đề này.</p>
     </div>
@@ -744,7 +750,7 @@ Hãy trả lời ân cần, sư phạm, dẫn dắt học sinh tự hiểu bản
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-72px)] w-full relative overflow-hidden bg-slate-50 dark:bg-slate-950 animate-in fade-in">
+    <div className="flex flex-col h-[calc(100dvh-128px)] md:h-[calc(100dvh-76px)] w-full relative overflow-hidden bg-slate-50 dark:bg-slate-950 animate-in fade-in">
       
       {/* ==========================================
           1. TOP NAVIGATION / ZEN HEADER
@@ -833,10 +839,10 @@ Hãy trả lời ân cần, sư phạm, dẫn dắt học sinh tự hiểu bản
             </div>
 
             {/* Vùng giữa: 3 Tabs học tập */}
-            <div className="flex bg-slate-100 dark:bg-slate-800 p-0.5 sm:p-1 rounded-xl border border-slate-200/80 dark:border-slate-700">
+            <div className="order-3 sm:order-none w-full sm:w-auto flex bg-slate-100 dark:bg-slate-800 p-0.5 sm:p-1 rounded-xl border border-slate-200/80 dark:border-slate-700">
               <button
                 onClick={() => setActiveTab('theory')}
-                className={`px-2.5 sm:px-3 py-1 rounded-lg font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer font-heading ${
+                className={`flex-1 sm:flex-initial justify-center px-2 sm:px-3 py-1.5 sm:py-1 rounded-lg font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer font-heading whitespace-nowrap ${
                   activeTab === 'theory' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -847,17 +853,18 @@ Hãy trả lời ân cần, sư phạm, dẫn dắt học sinh tự hiểu bản
 
               <button
                 onClick={() => setActiveTab('scaffolding')}
-                className={`px-2.5 sm:px-3 py-1 rounded-lg font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer font-heading ${
+                className={`flex-1 sm:flex-initial justify-center px-2 sm:px-3 py-1.5 sm:py-1 rounded-lg font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer font-heading whitespace-nowrap ${
                   activeTab === 'scaffolding' ? 'bg-blue-600 text-white shadow-xs' : 'text-blue-600 dark:text-blue-400 hover:text-blue-700 font-extrabold'
                 }`}
               >
                 <Layers size={13} />
-                <span>4 Bậc trọng tâm</span>
+                <span className="hidden sm:inline">4 Bậc trọng tâm</span>
+                <span className="sm:hidden">4 Bậc</span>
               </button>
 
               <button
                 onClick={() => setActiveTab('practice')}
-                className={`px-2.5 sm:px-3 py-1 rounded-lg font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer font-heading ${
+                className={`flex-1 sm:flex-initial justify-center px-2 sm:px-3 py-1.5 sm:py-1 rounded-lg font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer font-heading whitespace-nowrap ${
                   activeTab === 'practice' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >

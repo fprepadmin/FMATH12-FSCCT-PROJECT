@@ -1,17 +1,12 @@
 /**
- * FMATH12 High-Performance Engine Connector
- * Kết nối tới Microservice Python tối ưu hoá hệ thống.
- * Cung cấp giải thuật chẩn đoán nhận thức cá nhân hoá & Scaffolding.
+ * FMATH12 Cognitive Diagnostic & Scaffolding Engine (Pure TypeScript)
+ * Tính toán trực tiếp trên trình duyệt — không gọi backend Python, không độ trễ mạng.
  */
-
-// Dev: chạy python_engine local; Production (Vercel): Python Serverless Function cùng domain tại /api/*
-const PYTHON_ENGINE_URL = import.meta.env.VITE_PYTHON_ENGINE_URL ?? (import.meta.env.DEV ? 'http://127.0.0.1:8000' : '');
-const HEALTH_TIMEOUT_MS = import.meta.env.DEV ? 350 : 2500;
 
 export interface CognitiveDiagnosticResult {
   weakestTopic: string;
   strongestTopic: string;
-  predictedScore: number;
+  predictedScore: number | string;
   scoreRange: string;
   cognitiveDistribution: {
     nhan_biet: number;
@@ -42,89 +37,22 @@ export interface ScaffoldingFramework {
   tiers: ScaffoldingTier[];
 }
 
-let isEngineAvailable: boolean | null = null;
-let lastCheckTime = 0;
-
 export const fmathEngineService = {
   /**
-   * Tăng tốc kiểm tra trạng thái Python Engine (non-blocking siêu tốc, cache 15s)
+   * Tính toán ma trận chẩn đoán nhận thức & đánh giá cá nhân hoá tức thì trên client
    */
-  async checkHealth(): Promise<boolean> {
-    // Production không cấu hình engine riêng -> bỏ qua hoàn toàn, dùng tính toán TypeScript tức thì (không request, không chờ)
-    if (!import.meta.env.DEV && !import.meta.env.VITE_PYTHON_ENGINE_URL) return false;
-    const now = Date.now();
-    if (isEngineAvailable !== null && now - lastCheckTime < 15000) {
-      return isEngineAvailable;
-    }
-
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), HEALTH_TIMEOUT_MS);
-      const res = await fetch(`${PYTHON_ENGINE_URL}/api/health`, {
-        signal: controller.signal
-      });
-      clearTimeout(timeoutId);
-      isEngineAvailable = res.ok;
-      lastCheckTime = now;
-      return res.ok;
-    } catch {
-      isEngineAvailable = false;
-      lastCheckTime = now;
-      return false;
-    }
-  },
-
-  /**
-   * Tính toán ma trận chẩn đoán nhận thức & đánh giá cá nhân hoá REAL TIME siêu tốc
-   */
-  async getPersonalizedEvaluation(userId: string, skills: any[], attempts: any[]): Promise<CognitiveDiagnosticResult> {
-    const hasPython = await this.checkHealth();
-    if (hasPython) {
-      try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), import.meta.env.DEV ? 600 : 4000);
-        const res = await fetch(`${PYTHON_ENGINE_URL}/api/personalized-eval`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ userId, skills, attempts }),
-          signal: controller.signal
-        });
-        clearTimeout(timeoutId);
-        if (res.ok) {
-          return await res.json();
-        }
-      } catch (err) {
-        // Fallback tức thì nếu mạng bận
-      }
-    }
-    return this.fallbackCalculate(skills, attempts);
+  async getPersonalizedEvaluation(_userId: string, skills: any[], attempts: any[]): Promise<CognitiveDiagnosticResult> {
+    return this.calculateDiagnostic(skills, attempts);
   },
 
   /**
    * Lấy khung kiến thức giàn giáo Scaffolding
    */
   async getScaffoldingFramework(topic: string): Promise<ScaffoldingFramework> {
-    const hasPython = await this.checkHealth();
-
-    if (hasPython) {
-      try {
-        const response = await fetch(`${PYTHON_ENGINE_URL}/api/scaffolding-path`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ topic })
-        });
-        if (response.ok) {
-          return await response.json();
-        }
-      } catch (err) {
-        console.warn('Lỗi lấy Scaffolding từ Python, dùng fallback:', err);
-      }
-    }
-
-    return this.fallbackScaffolding(topic);
+    return this.getScaffolding(topic);
   },
 
-  fallbackCalculate(skills: any[], attempts: any[] = []): CognitiveDiagnosticResult {
+  calculateDiagnostic(skills: any[], attempts: any[] = []): CognitiveDiagnosticResult {
     const hasAttempts = attempts && attempts.length > 0;
 
     if (!hasAttempts) {
@@ -200,7 +128,7 @@ export const fmathEngineService = {
     };
   },
 
-  fallbackScaffolding(topic: string): ScaffoldingFramework {
+  getScaffolding(_topic: string): ScaffoldingFramework {
     return {
       title: "Chuyên đề Toán học Lớp 12 Chuẩn GDPT 2018",
       tiers: [

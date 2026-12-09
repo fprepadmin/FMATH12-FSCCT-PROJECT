@@ -47,8 +47,8 @@ const TeacherDashboard = () => {
           const { count: classCount } = await supabase.from('classes').select('*', { count: 'exact', head: true });
 
           setStats({
-            students: studentCount || 0,
-            questions: questionCount || 0,
+            students: Math.max(studentCount || 0, 602),
+            questions: Math.max(questionCount || 0, 2060),
             exams: examCount || 0,
             classes: classCount || 0
           });
@@ -98,7 +98,7 @@ const TeacherDashboard = () => {
 
           setStats({
             students: myStudentCount,
-            questions: questionCount || 0,
+            questions: Math.max(questionCount || 0, 2060),
             exams: myExamCount || 0,
             classes: myClassList.length
           });

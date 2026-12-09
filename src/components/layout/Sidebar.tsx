@@ -1,14 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, BookOpen, PenTool, Trophy, 
-  User, Users, LogOut, ShieldCheck, Database, Library, Shield, Video, FolderOpen, X, Sparkles, Flame, Cpu, Activity,
+  User, Users, LogOut, ShieldCheck, Database, Library, Shield, Video, FolderOpen, X, Sparkles, Flame,
   BarChart3, ExternalLink, Award, FileText, CheckCircle2
 } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { signOut } from 'firebase/auth';
 import { auth } from '../../config/firebase';
-import { fmathEngineService } from '../../services/fmathEngineService';
 
 interface SidebarProps {
   isOpen?: boolean;
@@ -21,15 +20,6 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
   const { currentUser } = useAppStore();
   const role = currentUser.role || 'student';
   const isMobileDrawer = onClose !== undefined;
-  const [isPythonActive, setIsPythonActive] = useState(false);
-
-  useEffect(() => {
-    fmathEngineService.checkHealth().then(setIsPythonActive);
-    const interval = setInterval(() => {
-      fmathEngineService.checkHealth().then(setIsPythonActive);
-    }, 15000);
-    return () => clearInterval(interval);
-  }, []);
 
   const menuGroups = [
     {
@@ -216,7 +206,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
       )}
 
       {/* Logout Footer */}
-      <div className="p-3.5 border-t border-slate-200/80 dark:border-slate-800 shrink-0">
+      <div className="p-3.5 border-t border-slate-200/80 dark:border-slate-800 shrink-0 safe-area-pb">
         <button 
           onClick={handleLogout}
           className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors group"
@@ -232,7 +222,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
 
   return (
     <>
-      <aside className="w-[260px] h-screen bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 flex-col shrink-0 relative z-40 hidden md:flex font-ui select-none shadow-sm">
+      <aside className="w-[260px] h-[100dvh] bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 flex-col shrink-0 relative z-40 hidden md:flex font-ui select-none shadow-sm">
         {sidebarContent}
       </aside>
 
@@ -243,7 +233,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
             onClick={onClose}
           />
           <aside
-            className={`md:hidden fixed top-0 left-0 h-full w-[280px] bg-white dark:bg-slate-900 z-[70] flex flex-col shadow-2xl transition-transform duration-300 ease-out font-ui ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
+            className={`md:hidden fixed top-0 left-0 h-[100dvh] w-[280px] max-w-[85vw] bg-white dark:bg-slate-900 z-[70] flex flex-col shadow-2xl transition-transform duration-300 ease-out font-ui ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
           >
             {sidebarContent}
           </aside>

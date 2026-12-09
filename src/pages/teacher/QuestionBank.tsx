@@ -520,7 +520,7 @@ const QuestionBank = () => {
               </h2>
               <p className="text-slate-500 dark:text-slate-400 font-medium text-[14px]">Quản lý Lý thuyết và Ngân hàng câu hỏi chi tiết theo từng chương/bài.</p>
             </div>
-            <button onClick={handleCreateChapter} className="btn-primary py-2.5 px-6 rounded-lg text-[14px] flex items-center justify-center gap-2 shadow-sm">
+            <button onClick={handleCreateChapter} className="btn-primary py-2.5 px-5 rounded-xl text-[13.5px] flex items-center justify-center gap-2 shadow-sm whitespace-nowrap shrink-0">
               <PlusCircle size={18} /> Tạo Chương mới
             </button>
           </div>

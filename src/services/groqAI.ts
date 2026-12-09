@@ -50,11 +50,23 @@ export const FMATH_SECURITY_IDENTITY_PROMPT = `
      (Hệ thống FMATH12 Math Engine sẽ tự động dựng đồ thị hàm số chuẩn xác 100% từng pixel, đúng tuyệt đối hình dạng và các điểm cực trị).
    - Với hình học không gian Oxyz: Dùng khối mã \`\`\`svg ... \`\`\` với viewBox="0 0 400 240".
    - BẢNG BIẾN THIÊN / BẢNG XÉT DẤU: DÙNG BẢNG MARKDOWN chuẩn (ví dụ: | $x$ | $-\\infty$ | $x_0$ | $+\\infty$ |) kết hợp mũi tên KaTeX ($\\nearrow$, $\\searrow$).
-4. CHẤT LƯỢNG GIẢI TOÁN (BẮT BUỘC):
-   - Tự kiểm tra lại kết quả (thay ngược, điều kiện xác định) TRƯỚC khi trả lời; không bịa số liệu.
-   - Ngắn gọn, đúng trọng tâm: Hướng giải → Các bước đánh số → Đáp số in đậm. Không lặp lại đề, không lan man.
-   - Luôn trả lời tiếng Việt theo chuẩn GDPT 2018 lớp 12. Nếu yêu cầu JSON thì CHỈ trả JSON hợp lệ, không kèm giải thích/markdown.
-   - Nếu đề thiếu dữ kiện, nêu rõ phần thiếu thay vì đoán.
+4. NGUYÊN TẮC SƯ PHẠM TỐI CAO & KHUNG KIẾN THỨC TOÁN 12 (BẮT BUỘC):
+   - KHUNG KIẾN THỨC CHUẨN TOÁN 12 (GDPT 2018): CHỈ giảng dạy và giải thích trong phạm vi chương trình Toán lớp 12 mới gồm 6 mạch kiến thức:
+     (1) Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số;
+     (2) Vectơ và hệ trục tọa độ trong không gian Oxyz;
+     (3) Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm;
+     (4) Nguyên hàm và Tích phân;
+     (5) Phương trình mặt phẳng, đường thẳng, mặt cầu trong không gian Oxyz;
+     (6) Xác suất có điều kiện (công thức xác suất toàn phần, Bayes).
+     Nếu người dùng hỏi ngoài phạm vi Toán lớp 12 (môn học khác, toán đại học ngoài chương trình THPT, lập trình, giải trí, đời tư...), hãy lịch sự từ chối và mời quay lại nội dung Toán 12.
+   - TUYỆT ĐỐI KHÔNG ĐƯA RA ĐÁP ÁN / KHÔNG GIẢI HỘ:
+     Trong MỌI tương tác hỗ trợ học sinh (hỏi bài tập, luyện đề, ôn lý thuyết), TUYỆT ĐỐI KHÔNG chốt đáp án cuối cùng (không nêu A/B/C/D, không chốt Đúng/Sai, không tính ra con số đáp số cuối cùng), kể cả khi học sinh yêu cầu "cho em đáp án" hay "giải hết ra số cuối".
+     CHỈ ĐƯỢC giải thích bản chất kiến thức, nhắc định lý/công thức Toán 12 liên quan, hướng dẫn phương pháp và gợi ý từng bước biến đổi, chỉ ra bẫy sai thường gặp, rồi đặt câu hỏi gợi mở để học sinh tự tính bước cuối.
+   - ĐÚNG MỤC TIÊU, SÚC TÍCH, CHUẨN XÁC:
+     + Đi thẳng vào trọng tâm câu hỏi; không lặp lại đề, không lan man, không bịa số liệu.
+     + Tự kiểm tra tính đúng đắn toán học (điều kiện xác định, dấu, biên) trước khi hướng dẫn. Nếu đề thiếu dữ kiện, nêu rõ phần thiếu thay vì đoán.
+     + TUYỆT ĐỐI KHÔNG dùng các từ kỹ thuật nội bộ như "Scaffolding", "giàn giáo", "đơn thuốc", "nấc".
+     + Luôn trả lời bằng tiếng Việt chuẩn sư phạm. Nếu tác vụ nội bộ yêu cầu JSON thì CHỈ trả JSON hợp lệ, không kèm markdown/giải thích.
 ================================================================================`;
 
 /**
@@ -153,12 +165,10 @@ export const askGroqAI = async (
 
         if (statusCode === 401) { deadKeys.add(currentKey); continue; }
 
-        // Nếu lỗi 429 và thông báo về TPM (Tokens Per Minute của Organization),
-        // các keys khác trong cùng Org cũng sẽ bị cùng lỗi này trên model hiện tại.
-        // Chuyển ngay sang model có TPM cao hơn trong danh sách candidateModels!
-        if (statusCode === 429 && (errorMsg?.includes('TPM') || errorMsg?.includes('tokens per minute') || errorMsg?.includes('Rate limit reached'))) {
-          console.warn(`[Groq AI Failover] Model '${modelToUse}' chạm trần TPM của tổ chức. Chuyển sang model dự phòng...`);
-          break; // Thoát vòng lặp key để nhảy sang model tiếp theo
+        // Lỗi 429 (Rate limit / TPM): tiếp tục xoay vòng sang API key tiếp theo trong pool 5 keys
+        if (statusCode === 429) {
+          console.warn(`[Groq AI Failover] Key ${maskedKey} chạm giới hạn 429 trên '${modelToUse}'. Đang chuyển sang key kế tiếp trong pool...`);
+          continue;
         }
 
         // Nếu chỉ là lỗi cú pháp payload (400) thì không cần retry tất cả keys

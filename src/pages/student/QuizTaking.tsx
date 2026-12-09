@@ -17,6 +17,7 @@ import { askGroqAI } from '../../services/groqAI';
 import { calculateStreakUpdate } from '../../utils/streakUtils';
 import { SUPPLEMENTAL_SYSTEM_EXAMS } from '../../config/systemExams';
 import { formatMathAndSteps } from '../../utils/mathLatexUtils';
+import { MathGraphPlotter } from '../../components/common/MathGraphPlotter';
 
 // --- HÀM TIỆN ÍCH ---
 const getQuestionType = (q: any) => {
@@ -86,6 +87,7 @@ const QuizTaking = () => {
   const [chatHistory, setChatHistory] = useState<Record<string, {role: string, content: string}[]>>({});
   const [isAiReplying, setIsAiReplying] = useState<Record<string, boolean>>({});
   const [openChatId, setOpenChatId] = useState<string | null>(null);
+  const [showMobilePalette, setShowMobilePalette] = useState(false);
 
   const questionBodyRef = useRef<HTMLDivElement>(null);
 
@@ -615,25 +617,23 @@ const QuizTaking = () => {
     try {
       const studentCurrentAns = answers[q.id] ? JSON.stringify(answers[q.id]) : 'Chưa chọn';
       const sysPrompt = `================================================================================
-BẠN LÀ FMATH12AI - CHUYÊN GIA SƯ PHẠM TOÁN 12 THEO PHƯƠNG PHÁP SOCRATIC
+BẠN LÀ FMATH12AI - CHUYÊN GIA SƯ PHẠM TOÁN 12 (CHỈ GIẢI THÍCH, KHÔNG ĐƯA ĐÁP ÁN)
 ================================================================================
-[THÔNG TIN BÀI TOÁN]
+[THÔNG TIN BÀI TOÁN TOÁN 12]
 - Đề bài câu hỏi: "${q.content}"
-- Đáp án đúng của hệ thống: "${q.correct_answer}"
-- Lời giải tham khảo: "${q.explanation || ''}"
 - Lựa chọn hiện tại của học sinh: ${studentCurrentAns}
+- Mạch kiến thức tham khảo: "${q.explanation ? 'Có lời giải gốc của hệ thống (chỉ dùng để hiểu phương pháp, CẤM chép ra kết quả cuối)' : 'Toán 12 GDPT 2018'}"
 
-[QUY TẮC SƯ PHẠM DẪN DẮT TỪNG BƯỚC - TUYỆT ĐỐI KHÔNG GIẢI HỘ]
-1. TUYỆT ĐỐI KHÔNG giải hộ hay đưa ra kết quả cuối cùng (ví dụ: A, B, C, D hoặc con số cụ thể) cho học sinh một cách thụ động. 
-2. NẾU HỌC SINH HỎI GỢI Ý BƯỚC ĐẦU:
-   - Chỉ chỉ ra hướng tiếp cận, bản chất hình học/đại số.
-   - Nêu câu hỏi gợi mở để học sinh tự đặt bút làm bước 1.
-3. NẾU HỌC SINH HỎI PHÂN TÍCH LỖI SAI:
-   - Chỉ ra các bẫy đề kinh điển (quên điều kiện xác định, nhầm dấu đạo hàm, nhầm vectơ pháp tuyến với chỉ phương, chia cho 0,...).
-   - Hỏi học sinh xem mình có bỏ sót điều kiện nào không.
-4. Trình bày các bước tư duy siêu cấu trúc. Phân tách rõ ràng từng bước bằng tiêu đề in đậm \`### BƯỚC 1: [TÊN BƯỚC]\`...
-5. Mọi công thức Toán học bắt buộc bọc trong $...$ hoặc $$...$$.
-6. Xưng hô Thầy - Em thân thiện, tôn trọng và khích lệ tư duy độc lập.
+[QUY TẮC SƯ PHẠM BẮT BUỘC - ĐÚNG MỤC TIÊU]
+1. TUYỆT ĐỐI KHÔNG ĐƯA RA CÂU TRẢ LỜI / ĐÁP ÁN CUỐI CÙNG:
+   - CẤM nêu đáp án trắc nghiệm (A, B, C, D), CẤM chốt mệnh đề Đúng hay Sai, CẤM tính ra con số kết quả cuối cùng của bài toán — KỂ CẢ KHI học sinh năn nỉ ("cho em đáp án đi", "chốt kết quả giúp em", "giải hết đi").
+   - Nếu học sinh hỏi thẳng đáp án, hãy nhẹ nhàng từ chối và chỉ giải thích hướng làm để em tự tính ra.
+2. CHỈ GIẢI THÍCH & DẪN DẮT ĐÚNG TRỌNG TÂM TRONG KHUNG TOÁN 12 (GDPT 2018):
+   - Giải thích bản chất kiến thức Toán 12 đang được kiểm tra trong câu này (công thức, định lý, điều kiện xác định).
+   - Chia hướng dẫn thành các bước tư duy ngắn gọn (\`### BƯỚC 1: ...\`, \`### BƯỚC 2: ...\`), dừng lại trước phép tính ra đáp số cuối và đặt 1 câu hỏi gợi mở để học sinh tự hoàn thành.
+   - Nếu học sinh hỏi về lỗi sai / bẫy đề: chỉ rõ các bẫy kinh điển (quên điều kiện xác định, nhầm dấu đạo hàm, nhầm khoảng/đoạn, nhầm vectơ pháp tuyến với chỉ phương, nhầm xác suất có điều kiện...).
+3. PHẠM VI: Chỉ trả lời trong khung kiến thức Toán lớp 12. Mọi câu hỏi ngoài lề đều từ chối lịch sự.
+4. ĐỊNH DẠNG: Mọi công thức Toán học bắt buộc bọc trong $...$ hoặc $$...$$. Xưng hô Thầy - Em ân cần, ngắn gọn, đi thẳng vào mục tiêu.
 ================================================================================`;
 
       const aiReply = await askGroqAI(sysPrompt, input, false, newHistory);
@@ -668,7 +668,20 @@ BẠN LÀ FMATH12AI - CHUYÊN GIA SƯ PHẠM TOÁN 12 THEO PHƯƠNG PHÁP SOCRAT
     ul: ({ node, ...props }: any) => <ul className="my-2 space-y-2 list-none p-0 m-0" {...props} />,
     ol: ({ node, ...props }: any) => <ol className="my-2 space-y-2 list-decimal pl-5 marker:font-bold marker:text-indigo-600" {...props} />,
     li: ({ node, ...props }: any) => <li className="relative pl-5 py-0.5 leading-relaxed before:content-['•'] before:absolute before:left-1 before:top-0 before:text-indigo-600 dark:before:text-indigo-400 before:font-bold before:text-base" {...props} />,
-    br: ({ node, ...props }: any) => <span className="block my-2" {...props} />
+    br: ({ node, ...props }: any) => <span className="block my-2" {...props} />,
+    code: ({ node, inline, className, children, ...props }: any) => {
+      const text = String(children || '').trim();
+      const match = /language-([\w-]+)/.exec(className || '');
+      const lang = match ? match[1].toLowerCase() : '';
+      if (!inline && (lang === 'function-plot' || lang === 'math-plot' || lang === 'graph' || text.startsWith('fn:') || text.startsWith('f(x) =') || text.startsWith('y ='))) {
+        return <MathGraphPlotter rawText={text} />;
+      }
+      return (
+        <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 font-mono text-xs" {...props}>
+          {children}
+        </code>
+      );
+    }
   };
 
   const partMCQ = questions.map((q, i) => ({ q, i })).filter(item => getQuestionType(item.q) === 'mcq');
@@ -710,8 +723,11 @@ BẠN LÀ FMATH12AI - CHUYÊN GIA SƯ PHẠM TOÁN 12 THEO PHƯƠNG PHÁP SOCRAT
     return (
       <button 
         key={fq.id} 
-        onClick={() => setCurrentIdx(globalIndex)} 
-        className={`relative w-full h-10 flex items-center justify-center rounded-xl border font-bold text-[13px] font-ui transition-all outline-none ${btnClass}`}
+        onClick={() => {
+          setCurrentIdx(globalIndex);
+          setShowMobilePalette(false);
+        }} 
+        className={`relative w-full h-10 flex items-center justify-center rounded-xl border font-bold text-[13px] font-ui transition-all outline-none active:scale-95 ${btnClass}`}
       >
         {globalIndex + 1}
       </button>
@@ -751,29 +767,29 @@ BẠN LÀ FMATH12AI - CHUYÊN GIA SƯ PHẠM TOÁN 12 THEO PHƯƠNG PHÁP SOCRAT
           </div>
         )}
 
-        <div className={`flex items-center justify-between px-5 md:px-8 py-4 border-b border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-850 shrink-0 ${!isOnline && !result ? 'pt-12' : ''}`}>
-          <div className="min-w-0 pr-4">
-            <div className="text-indigo-600 dark:text-indigo-400 font-bold text-[11px] uppercase tracking-wider mb-1 font-ui">
+        <div className={`flex items-center justify-between px-3.5 sm:px-5 md:px-8 py-3 sm:py-4 border-b border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-850 shrink-0 ${!isOnline && !result ? 'pt-12' : ''}`}>
+          <div className="min-w-0 pr-3 sm:pr-4">
+            <div className="text-indigo-600 dark:text-indigo-400 font-bold text-[10px] sm:text-[11px] uppercase tracking-wider mb-0.5 sm:mb-1 font-ui truncate">
               {isReviewMode ? "📖 ĐANG XEM LỜI GIẢI CHI TIẾT & ĐÁP ÁN" : (examData.type || 'Luyện tập') + (isHighStakes ? " • (Kỳ thi được giám sát)" : "")}
             </div>
-            <h2 className="text-[16px] font-bold text-slate-900 dark:text-white truncate font-heading m-0">{examData.title}</h2>
+            <h2 className="text-[14.5px] sm:text-[16px] font-bold text-slate-900 dark:text-white truncate font-heading m-0">{examData.title}</h2>
           </div>
-          <div className="flex gap-2 shrink-0 items-center">
+          <div className="flex gap-1.5 sm:gap-2 shrink-0 items-center">
             {isReviewMode && (
               <button 
                 onClick={() => navigate('/dashboard')} 
-                className="px-3 py-1.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs mr-1"
+                className="px-2.5 sm:px-3 py-1.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs mr-0.5 sm:mr-1"
                 title="Quay lại Bảng điều khiển"
               >
-                <ArrowLeft size={14}/> Về Dashboard
+                <ArrowLeft size={14}/> <span className="hidden sm:inline">Về Dashboard</span>
               </button>
             )}
-            <button disabled={currentIdx === 0} onClick={() => setCurrentIdx(i => i-1)} className="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 transition-colors shadow-2xs cursor-pointer"><ArrowLeft size={18}/></button>
-            <button disabled={currentIdx === questions.length-1} onClick={() => setCurrentIdx(i => i+1)} className="w-10 h-10 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 transition-colors shadow-2xs cursor-pointer"><ArrowRight size={18}/></button>
+            <button disabled={currentIdx === 0} onClick={() => setCurrentIdx(i => i-1)} className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 transition-colors shadow-2xs cursor-pointer active:scale-95"><ArrowLeft size={18}/></button>
+            <button disabled={currentIdx === questions.length-1} onClick={() => setCurrentIdx(i => i+1)} className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 transition-colors shadow-2xs cursor-pointer active:scale-95"><ArrowRight size={18}/></button>
           </div>
         </div>
 
-        <div ref={questionBodyRef} className="flex-1 overflow-y-auto custom-scrollbar p-5 md:p-8 bg-white dark:bg-slate-900">
+        <div ref={questionBodyRef} className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-5 md:p-8 bg-white dark:bg-slate-900">
           <div className="max-w-4xl mx-auto">
             {result && currentIdx === 0 && (
               <div className="mb-8 bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-2xs animate-in slide-in-from-top-4">
@@ -1026,32 +1042,105 @@ BẠN LÀ FMATH12AI - CHUYÊN GIA SƯ PHẠM TOÁN 12 THEO PHƯƠNG PHÁP SOCRAT
         </div>
       </div>
 
-      <div className="w-full lg:w-[340px] flex flex-col gap-0 lg:gap-6 shrink-0 h-auto lg:h-full bg-white dark:bg-slate-900 lg:bg-transparent border-t lg:border-t-0 border-slate-200 dark:border-slate-800">
-        <div className={`lg:bg-white dark:lg:bg-slate-900 lg:border p-4 lg:p-6 lg:rounded-2xl flex flex-row lg:flex-col items-center justify-between lg:justify-center shadow-none lg:shadow-2xs shrink-0 border-b lg:border-b-0 ${result ? 'border-indigo-200/80 dark:border-indigo-800/80 lg:bg-indigo-50/60 dark:lg:bg-indigo-950/40' : 'border-slate-200 dark:border-slate-800'}`}>
+      {/* Mobile Compact Sticky Bottom Bar (< lg) */}
+      <div className="lg:hidden shrink-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 px-3.5 py-2.5 safe-area-pb shadow-[0_-4px_20px_rgba(0,0,0,0.06)] flex items-center justify-between gap-2.5 z-30">
+        <div className="flex items-center gap-2 min-w-0">
+          {result ? (
+            <div className="flex items-baseline gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800">
+              <span className="text-lg font-black text-indigo-600 dark:text-indigo-400 font-ui leading-none">{result.score}</span>
+              <span className="text-[11px] font-bold text-indigo-400">/{maxScore}</span>
+            </div>
+          ) : (
+            <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border font-ui font-black text-[15px] tabular-nums ${timeLeft < 60 ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800 text-rose-600 animate-pulse' : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white'}`}>
+              <Clock size={14} className="shrink-0" />
+              <span>{formatTime(timeLeft)}</span>
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setShowMobilePalette(true)}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold active:scale-95 transition-all"
+          >
+            <LayoutGrid size={15} className="text-blue-600 dark:text-blue-400" />
+            <span>Câu {currentIdx + 1}/{questions.length}</span>
+          </button>
+        </div>
+
+        {!result ? (
+          <button
+            disabled={isSubmitting}
+            onClick={() => handleSubmit(false)}
+            className="btn-primary py-2.5 px-4 text-xs font-bold shrink-0 cursor-pointer"
+          >
+            {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : <CheckSquare size={16} />} NỘP BÀI
+          </button>
+        ) : (
+          <button
+            onClick={() => navigate('/dashboard')}
+            className="px-3.5 py-2.5 bg-slate-900 dark:bg-slate-700 text-white rounded-xl font-bold text-xs flex items-center gap-1.5 shrink-0 cursor-pointer active:scale-95"
+          >
+            <ChevronLeft size={15} /> Dashboard
+          </button>
+        )}
+      </div>
+
+      {/* Mobile Slide-Up Question Palette Sheet (< lg) */}
+      {showMobilePalette && (
+        <div className="lg:hidden fixed inset-0 z-[120] flex flex-col justify-end">
+          <div
+            className="absolute inset-0 bg-slate-950/55 backdrop-blur-xs animate-in fade-in"
+            onClick={() => setShowMobilePalette(false)}
+          />
+          <div className="relative bg-white dark:bg-slate-900 rounded-t-3xl border-t border-slate-200 dark:border-slate-800 max-h-[75dvh] flex flex-col shadow-2xl animate-in slide-in-from-bottom duration-200 safe-area-pb">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 shrink-0">
+              <div className="font-bold text-slate-900 dark:text-white uppercase text-[13.5px] tracking-wider flex items-center gap-2 font-heading">
+                <LayoutGrid size={17} className="text-blue-600 dark:text-blue-400" /> Danh sách câu hỏi ({questions.length})
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowMobilePalette(false)}
+                className="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold"
+              >
+                Đóng
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-5">
+              {partMCQ.length > 0 && <div><div className="text-[12px] font-bold text-slate-500 mb-2.5 uppercase tracking-wide font-heading">Phần I: Trắc nghiệm</div><div className="grid grid-cols-5 sm:grid-cols-6 gap-2">{partMCQ.map(item => renderNavButton(item.q, item.i))}</div></div>}
+              {partTF.length > 0 && <div><div className="text-[12px] font-bold text-slate-500 mb-2.5 uppercase tracking-wide font-heading">Phần II: Đúng/Sai</div><div className="grid grid-cols-5 sm:grid-cols-6 gap-2">{partTF.map(item => renderNavButton(item.q, item.i))}</div></div>}
+              {partSAQ.length > 0 && <div><div className="text-[12px] font-bold text-slate-500 mb-2.5 uppercase tracking-wide font-heading">Phần III: Trả lời ngắn</div><div className="grid grid-cols-5 sm:grid-cols-6 gap-2">{partSAQ.map(item => renderNavButton(item.q, item.i))}</div></div>}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Desktop Right Sidebar (>= lg) */}
+      <div className="hidden lg:flex w-[340px] flex-col gap-6 shrink-0 h-full bg-transparent">
+        <div className={`bg-white dark:bg-slate-900 border p-6 rounded-2xl flex flex-col items-center justify-center shadow-2xs shrink-0 ${result ? 'border-indigo-200/80 dark:border-indigo-800/80 bg-indigo-50/60 dark:bg-indigo-950/40' : 'border-slate-200 dark:border-slate-800'}`}>
           {result ? (
             <>
-              <div className="text-[12px] font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider mb-0 lg:mb-2 font-ui">
+              <div className="text-[12px] font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider mb-2 font-ui">
                 {isReviewMode ? "Điểm bài thi đã nộp" : "Điểm của bạn"}
               </div>
-              <div className="text-[36px] lg:text-[48px] font-black text-indigo-600 dark:text-indigo-400 font-ui leading-none">{result.score} <span className="text-[16px] lg:text-[20px] text-indigo-400 dark:text-indigo-500">/{maxScore}</span></div>
+              <div className="text-[48px] font-black text-indigo-600 dark:text-indigo-400 font-ui leading-none">{result.score} <span className="text-[20px] text-indigo-400 dark:text-indigo-500">/{maxScore}</span></div>
             </>
           ) : (
             <>
-              <div className="text-[12px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2 font-ui mb-0 lg:mb-2"><Clock size={16}/> Thời gian còn lại</div>
-              <div className={`text-[36px] lg:text-[48px] font-black font-ui tabular-nums leading-none tracking-tight ${timeLeft < 60 ? 'text-rose-600 animate-pulse' : 'text-slate-900 dark:text-white'}`}>{formatTime(timeLeft)}</div>
+              <div className="text-[12px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2 font-ui mb-2"><Clock size={16}/> Thời gian còn lại</div>
+              <div className={`text-[48px] font-black font-ui tabular-nums leading-none tracking-tight ${timeLeft < 60 ? 'text-rose-600 animate-pulse' : 'text-slate-900 dark:text-white'}`}>{formatTime(timeLeft)}</div>
             </>
           )}
         </div>
 
-        <div className="lg:bg-white dark:lg:bg-slate-900 lg:border lg:border-slate-200/80 dark:border-slate-800 p-4 lg:p-6 lg:rounded-2xl lg:shadow-2xs flex-1 flex flex-col min-h-[30vh] lg:min-h-0 overflow-hidden">
-          <div className="font-bold text-slate-900 dark:text-white uppercase text-[14px] mb-4 lg:mb-5 tracking-wider flex items-center gap-2 font-heading"><LayoutGrid size={18}/> Bảng điều khiển</div>
+        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 rounded-2xl shadow-2xs flex-1 flex flex-col min-h-0 overflow-hidden">
+          <div className="font-bold text-slate-900 dark:text-white uppercase text-[14px] mb-5 tracking-wider flex items-center gap-2 font-heading"><LayoutGrid size={18}/> Bảng điều khiển</div>
           <div className="flex-1 overflow-y-auto custom-scrollbar pr-2 pb-4 space-y-6">
-            {partMCQ.length > 0 && <div><div className="text-[12px] font-bold text-slate-500 mb-3 uppercase tracking-wide font-heading">Phần I: Trắc nghiệm</div><div className="grid grid-cols-5 gap-2 md:gap-2.5">{partMCQ.map(item => renderNavButton(item.q, item.i))}</div></div>}
-            {partTF.length > 0 && <div><div className="text-[12px] font-bold text-slate-500 mb-3 uppercase tracking-wide font-heading">Phần II: Đúng/Sai</div><div className="grid grid-cols-5 gap-2 md:gap-2.5">{partTF.map(item => renderNavButton(item.q, item.i))}</div></div>}
-            {partSAQ.length > 0 && <div><div className="text-[12px] font-bold text-slate-500 mb-3 uppercase tracking-wide font-heading">Phần III: Trả lời ngắn</div><div className="grid grid-cols-5 gap-2 md:gap-2.5">{partSAQ.map(item => renderNavButton(item.q, item.i))}</div></div>}
+            {partMCQ.length > 0 && <div><div className="text-[12px] font-bold text-slate-500 mb-3 uppercase tracking-wide font-heading">Phần I: Trắc nghiệm</div><div className="grid grid-cols-5 gap-2.5">{partMCQ.map(item => renderNavButton(item.q, item.i))}</div></div>}
+            {partTF.length > 0 && <div><div className="text-[12px] font-bold text-slate-500 mb-3 uppercase tracking-wide font-heading">Phần II: Đúng/Sai</div><div className="grid grid-cols-5 gap-2.5">{partTF.map(item => renderNavButton(item.q, item.i))}</div></div>}
+            {partSAQ.length > 0 && <div><div className="text-[12px] font-bold text-slate-500 mb-3 uppercase tracking-wide font-heading">Phần III: Trả lời ngắn</div><div className="grid grid-cols-5 gap-2.5">{partSAQ.map(item => renderNavButton(item.q, item.i))}</div></div>}
           </div>
 
-          <div className="pt-4 lg:pt-5 border-t border-slate-100 dark:border-slate-800 mt-2 shrink-0">
+          <div className="pt-5 border-t border-slate-100 dark:border-slate-800 mt-2 shrink-0">
             {!result ? (
               <button disabled={isSubmitting} onClick={() => handleSubmit(false)} className="btn-primary w-full py-3.5 text-[15px] cursor-pointer">
                 {isSubmitting ? <Loader2 size={20} className="animate-spin" /> : <CheckSquare size={20}/>} NỘP BÀI THI

@@ -45,7 +45,7 @@ const BottomNav = () => {
   const navItems = role === 'admin' ? adminNav : role === 'teacher' ? teacherNav : studentNav;
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800 safe-area-pb shadow-[0_-4px_25px_rgba(0,0,0,0.06)]">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg border-t border-slate-200/80 dark:border-slate-800 safe-area-pb shadow-[0_-4px_25px_rgba(0,0,0,0.06)]">
       <div className="flex items-stretch h-16">
         {navItems.map((item) => {
           const isActive = location.pathname === item.path ||
@@ -54,28 +54,27 @@ const BottomNav = () => {
             <Link
               key={item.path}
               to={item.path}
-              className={`flex-1 flex flex-col items-center justify-center gap-0.5 transition-all relative ${
-                isActive ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'
+              className={`flex-1 flex flex-col items-center justify-center gap-0.5 transition-all relative active:scale-95 ${
+                isActive ? 'text-blue-600 dark:text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'
               }`}
             >
               {/* Active top pill indicator */}
               {isActive && (
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-1 bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-b-full shadow-sm" />
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-1 bg-gradient-to-r from-blue-600 to-cyan-400 rounded-b-full shadow-sm" />
               )}
               {/* Icon */}
               <div className={`p-1.5 rounded-xl transition-all ${
-                isActive ? 'bg-indigo-50 dark:bg-indigo-950/70' : ''
+                isActive ? 'bg-blue-50 dark:bg-blue-950/70' : ''
               }`}>
                 {item.icon}
               </div>
-              <span className="text-[10px] leading-none tracking-tight">
+              <span className="text-[10.5px] leading-none tracking-tight">
                 {item.label}
               </span>
             </Link>
           );
         })}
       </div>
-      <div className="h-safe-area-inset-bottom" />
     </nav>
   );
 };

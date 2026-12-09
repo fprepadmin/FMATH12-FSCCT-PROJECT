@@ -64,35 +64,35 @@ const Header = ({ title, onMenuClick }: { title: string; onMenuClick?: () => voi
   };
 
   return (
-    <header className="h-[76px] bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between px-4 md:px-8 shrink-0 relative z-50">
+    <header className="h-16 md:h-[76px] bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 px-3 sm:px-4 md:px-8 shrink-0 relative z-50">
       
       {/* Mobile hamburger & Title */}
-      <div className="flex items-center gap-3.5">
+      <div className="flex items-center gap-2 sm:gap-3.5 min-w-0 flex-1">
         <button
           onClick={onMenuClick}
-          className="md:hidden p-2 text-slate-600 dark:text-slate-300 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-xl transition-colors"
+          className="md:hidden w-10 h-10 flex items-center justify-center shrink-0 text-slate-600 dark:text-slate-300 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-xl transition-colors active:scale-95"
           aria-label="Mở menu"
         >
           <Menu size={22} />
         </button>
 
-        <div className="flex items-center gap-2">
-          <h2 className="text-base sm:text-lg md:text-xl font-bold font-heading text-slate-900 dark:text-white tracking-tight truncate max-w-[200px] sm:max-w-none">{title}</h2>
-          <span className="hidden lg:inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 border border-blue-200/60 dark:border-blue-800 px-2.5 py-0.5 rounded-full">
+        <div className="flex items-center gap-2 min-w-0">
+          <h2 className="text-[15px] sm:text-lg md:text-xl font-bold font-heading text-slate-900 dark:text-white tracking-tight truncate m-0">{title}</h2>
+          <span className="hidden lg:inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 border border-blue-200/60 dark:border-blue-800 px-2.5 py-0.5 rounded-full shrink-0">
             <Sparkles size={12} /> FMATH12
           </span>
         </div>
       </div>
 
       {/* Actions & Profile */}
-      <div className="flex items-center gap-3 md:gap-5 relative">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 sm:gap-3 md:gap-5 relative shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           
           {/* Notifications */}
           <div className="relative" ref={notifRef}>
             <button 
               onClick={() => setIsNotifOpen(!isNotifOpen)}
-              className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-200 border ${
+              className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center transition-all duration-200 border active:scale-95 ${
                 isNotifOpen 
                   ? 'bg-blue-50 text-blue-600 border-blue-200 dark:bg-blue-950/70 dark:border-blue-700' 
                   : 'bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-blue-600 shadow-sm'
@@ -109,7 +109,7 @@ const Header = ({ title, onMenuClick }: { title: string; onMenuClick?: () => voi
 
             {/* Notification Dropdown */}
             {isNotifOpen && (
-              <div className="absolute top-full right-0 mt-3 w-80 md:w-96 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200/90 dark:border-slate-800 overflow-hidden animate-in fade-in slide-in-from-top-2 origin-top-right z-50">
+              <div className="fixed inset-x-3 top-[68px] sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-3 sm:w-96 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200/90 dark:border-slate-800 overflow-hidden animate-in fade-in slide-in-from-top-2 origin-top-right z-50">
                 
                 <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-850">
                   <div className="flex items-center gap-2">
@@ -170,7 +170,7 @@ const Header = ({ title, onMenuClick }: { title: string; onMenuClick?: () => voi
           {/* Theme toggle */}
           <button 
             onClick={toggleDark} 
-            className="w-10 h-10 rounded-xl flex items-center justify-center bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-blue-600 transition-colors shadow-sm"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-blue-600 transition-colors shadow-sm active:scale-95"
             aria-label="Chuyển đổi giao diện Sáng/Tối"
           >
             {isDark ? <Sun size={18} className="text-amber-400" /> : <Moon size={18} />}
@@ -178,7 +178,7 @@ const Header = ({ title, onMenuClick }: { title: string; onMenuClick?: () => voi
         </div>
 
         {/* Separator */}
-        <div className="h-7 w-px bg-slate-200 dark:bg-slate-800"></div>
+        <div className="hidden sm:block h-7 w-px bg-slate-200 dark:bg-slate-800"></div>
 
         {/* User Profile */}
         <div className="flex items-center gap-3">
@@ -195,10 +195,16 @@ const Header = ({ title, onMenuClick }: { title: string; onMenuClick?: () => voi
           
           {/* Avatar with blue ring */}
           <div className="relative group cursor-pointer">
-            <div className="w-10 h-10 p-[2px] rounded-full bg-gradient-to-tr from-blue-600 via-sky-500 to-cyan-400 shadow-sm">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 p-[2px] rounded-full bg-gradient-to-tr from-blue-600 via-sky-500 to-cyan-400 shadow-sm">
               <div className="w-full h-full rounded-full bg-white dark:bg-slate-900 overflow-hidden flex items-center justify-center font-bold text-slate-800 dark:text-white text-sm">
                 {currentUser.avatar_url ? (
-                  <img src={currentUser.avatar_url} className="w-full h-full object-cover" alt="Avatar"/>
+                  <img
+                    src={currentUser.avatar_url}
+                    referrerPolicy="no-referrer"
+                    onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                    className="w-full h-full object-cover"
+                    alt="Avatar"
+                  />
                 ) : (
                   currentUser.name.charAt(0).toUpperCase()
                 )}

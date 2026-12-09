@@ -197,7 +197,7 @@ const QuizList = () => {
                   Tạo Đề Ngẫu Nhiên Theo Ma Trận Thi 2026
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-300 m-0 leading-relaxed">
-                  Tự động bốc ngẫu nhiên 22 câu từ ngân hàng 2,060 câu: 12 MCQ (Phần I) + 4 Đúng/Sai (Phần II) + 6 Trả lời ngắn (Phần III) theo đúng tỉ lệ 4 tầng nhận thức.
+                  Tự động bốc ngẫu nhiên 22 câu từ ngân hàng 2.060+ câu: 12 MCQ (Phần I) + 4 Đúng/Sai (Phần II) + 6 Trả lời ngắn (Phần III) theo đúng tỉ lệ 4 tầng nhận thức.
                 </p>
               </div>
 

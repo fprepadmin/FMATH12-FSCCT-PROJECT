@@ -44,7 +44,6 @@ const Dashboard = () => {
   const [aiGoals, setAiGoals] = useState<any[]>([]);
   const [isAiLoading, setIsAiLoading] = useState<boolean>(false);
   const [diagnosticData, setDiagnosticData] = useState<CognitiveDiagnosticResult | null>(null);
-  const [isPythonActive, setIsPythonActive] = useState<boolean>(false);
 
   // States cho 2 khối AI Đánh giá Tổng quan
   const [aiDiagnosticAssessment, setAiDiagnosticAssessment] = useState<{
@@ -175,9 +174,6 @@ const Dashboard = () => {
           }
         }
         setAttempts(finalAttempts);
-
-        // Check Python Engine Health
-        fmathEngineService.checkHealth().then(setIsPythonActive).catch(() => {});
 
       } catch (error) {
         console.error("Lỗi lấy dữ liệu học sinh:", error);
@@ -527,15 +523,13 @@ Trả về ĐÚNG định dạng JSON thuần túy (không bọc markdown block)
     setIsTutorReplying(true);
 
     try {
-      const sysPrompt = `Bạn là FMATH12 AI Tutor - Trợ lý Trí tuệ Nhân tạo Sư phạm Toán 12 độc quyền chuẩn Bộ GD&ĐT Việt Nam dành cho học sinh THPT toàn quốc.
-[THÔNG TIN HỌC SINH]: ${currentUser.name || 'Học sinh'}
-[LỊCH SỬ THI]: Đã làm ${attempts.length} bài thi.
-[NGUYÊN TẮC GIẢNG DẠY]:
-- Xưng hô: "Thầy" - "Em".
-- Ngắn gọn, súc tích (dưới 4 câu nếu câu hỏi định hướng, hoặc từng bước cụ thể nếu hỏi bài toán).
-- Hướng dẫn tư duy bản chất, chỉ ra mẹo thực chiến bám sát cấu trúc đề thi tốt nghiệp THPT 2026.
-- Mọi công thức Toán học bọc trong $...$ hoặc $$...$$.
-- TUYỆT ĐỐI không dùng các từ như Scaffolding, giàn giáo, đơn thuốc, nấc.`;
+      const sysPrompt = `Bạn là FMATH12 AI Tutor - Trợ lý Sư phạm Toán 12 độc quyền chuẩn GDPT 2018.
+[THÔNG TIN HỌC SINH]: ${currentUser.name || 'Học sinh'} (đã làm ${attempts.length} bài thi).
+[NGUYÊN TẮC GIẢNG DẠY BẮT BUỘC]:
+- Xưng hô: "Thầy" - "Em", đúng mục tiêu, ngắn gọn và súc tích.
+- PHẠM VI TOÁN 12: Chỉ giải thích và hướng dẫn trong khung kiến thức Toán lớp 12 (GDPT 2018). Từ chối lịch sự mọi câu hỏi ngoài môn Toán 12.
+- KHÔNG ĐƯA ĐÁP ÁN: Nếu học sinh hỏi bài tập cụ thể, TUYỆT ĐỐI KHÔNG đưa ra đáp án cuối cùng (A/B/C/D, Đúng/Sai, hay đáp số). Chỉ giải thích bản chất, nhắc công thức, hướng dẫn phương pháp từng bước và gợi mở để học sinh tự tính ra kết quả.
+- Bọc mọi công thức Toán trong $...$ hoặc $$...$$. TUYỆT ĐỐI không dùng các từ Scaffolding, giàn giáo, đơn thuốc, nấc.`;
 
       const reply = await askGroqAI(sysPrompt, text, false, newHistory);
       setTutorChatHistory(prev => [...prev, { role: 'ai' as const, content: reply }]);
@@ -576,11 +570,11 @@ Em muốn thầy tư vấn chiến lược tăng điểm, kế hoạch ôn tập
 [HỌC SINH]: ${currentUser.name || 'Học sinh'}
 [DỰ PHÓNG ĐIỂM]: ${diagnosticData?.predictedScore} điểm.
 [4 TẦNG NHẬN THỨC]: NB: ${diagnosticData?.cognitiveDistribution.nhan_biet}%, TH: ${diagnosticData?.cognitiveDistribution.thong_hieu}%, VD: ${diagnosticData?.cognitiveDistribution.van_dung}%, VDC: ${diagnosticData?.cognitiveDistribution.van_dung_cao}%.
-[NGUYÊN TẮC TƯ VẤN]:
-- Xưng hô: "Thầy" - "Em".
-- Đưa ra lời khuyên chiến lược tự học và luyện thi thực tế: phân bổ thời gian 50 phút (Phần I: 12 câu trắc nghiệm 4 lựa chọn - 3.0 điểm, Phần II: 4 câu Đúng/Sai - 4.0 điểm, Phần III: 6 câu Trả lời ngắn - 3.0 điểm).
-- Chỉ ra cách khắc phục bẫy đề thi và các công thức Toán trọng tâm bọc bằng KaTeX $...$.
-- Tuyệt đối không dùng các từ như Scaffolding, giàn giáo, đơn thuốc, nấc.`;
+[NGUYÊN TẮC TƯ VẤN BẮT BUỘC]:
+- Xưng hô: "Thầy" - "Em", trả lời thẳng vào mục tiêu câu hỏi.
+- CHỈ trong khung kiến thức Toán lớp 12 (GDPT 2018) và chiến lược làm đề thi THPTQG 2026 (Phần I: 12 câu trắc nghiệm - 3.0đ, Phần II: 4 câu Đúng/Sai - 4.0đ, Phần III: 6 câu Trả lời ngắn - 3.0đ).
+- Nếu học sinh hỏi bài tập cụ thể: TUYỆT ĐỐI KHÔNG giải hộ hay đưa ra đáp án cuối cùng — chỉ giải thích phương pháp, chỉ ra bẫy đề thi và hướng dẫn tư duy từng bước.
+- Bọc mọi công thức Toán trong $...$ hoặc $$...$$. Tuyệt đối không dùng các từ Scaffolding, giàn giáo, đơn thuốc, nấc.`;
 
       const reply = await askGroqAI(sysPrompt, text, false, newHistory);
       setDiagnosticChatHistory(prev => [...prev, { role: 'ai' as const, content: reply }]);

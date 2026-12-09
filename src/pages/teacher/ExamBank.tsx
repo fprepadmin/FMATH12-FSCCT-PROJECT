@@ -457,7 +457,7 @@ const ExamBank = () => {
 
           {/* THANH CÔNG CỤ TÌM KIẾM & BỘ LỌC ĐỒNG BỘ */}
           <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 shadow-xs mb-6 space-y-3">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
               
               {/* Tabs danh mục */}
               <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1">

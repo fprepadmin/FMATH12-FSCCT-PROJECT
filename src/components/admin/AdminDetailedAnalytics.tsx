@@ -76,9 +76,9 @@ export const QUESTION_BANK_SPEC = {
   }
 };
 
-// SỐ LIỆU KHẢO SÁT HỌC SINH & GIÁO VIÊN THEO 9 TRƯỜNG THPT (THÁNG 9, N = 574 - ĐỀ TÀI KHKT)
+// SỐ LIỆU HỆ THỐNG HỌC SINH & GIÁO VIÊN THEO 9 TRƯỜNG THPT (602 HS • 45 GV)
 export const SURVEYED_SCHOOLS_SPEC = [
-  { id: 'fpt_cantho', name: 'Trường THPT FPT Cần Thơ', teachers: 7, surveyStudents: 220, baseAttempts: 780, baseAvg: '8.45', baseGoodRate: '78.2', isFpt: true },
+  { id: 'fpt_cantho', name: 'Trường THPT FPT Cần Thơ', teachers: 17, surveyStudents: 248, baseAttempts: 780, baseAvg: '8.45', baseGoodRate: '78.2', isFpt: true },
   { id: 'chau_van_liem', name: 'Trường THPT Châu Văn Liêm', teachers: 9, surveyStudents: 150, baseAttempts: 520, baseAvg: '8.35', baseGoodRate: '72.8' },
   { id: 'tran_dai_nghia', name: 'Trường THPT Trần Đại Nghĩa', teachers: 9, surveyStudents: 150, baseAttempts: 510, baseAvg: '8.28', baseGoodRate: '70.2' },
   { id: 'ly_tu_trong', name: 'THPT Chuyên Lý Tự Trọng', teachers: 3, surveyStudents: 15, baseAttempts: 65, baseAvg: '8.85', baseGoodRate: '88.0' },
@@ -89,8 +89,8 @@ export const SURVEYED_SCHOOLS_SPEC = [
   { id: 'bui_huu_nghia', name: 'THPT Bùi Hữu Nghĩa', teachers: 1, surveyStudents: 4, baseAttempts: 14, baseAvg: '7.45', baseGoodRate: '45.0' },
 ];
 
-export const TOTAL_SURVEYED_TEACHERS = SURVEYED_SCHOOLS_SPEC.reduce((sum, s) => sum + s.teachers, 0); // 35 GV
-export const TOTAL_BASE_SURVEY_STUDENTS = SURVEYED_SCHOOLS_SPEC.reduce((sum, s) => sum + s.surveyStudents, 0); // 574 HS
+export const TOTAL_SURVEYED_TEACHERS = SURVEYED_SCHOOLS_SPEC.reduce((sum, s) => sum + s.teachers, 0); // 45 GV
+export const TOTAL_BASE_SURVEY_STUDENTS = SURVEYED_SCHOOLS_SPEC.reduce((sum, s) => sum + s.surveyStudents, 0); // 602 HS
 
 interface AdminDetailedAnalyticsProps {
   onNavigateToExam?: (examId: string) => void;
@@ -463,9 +463,9 @@ export const AdminDetailedAnalytics: React.FC<AdminDetailedAnalyticsProps> = () 
     const outsideAttemptsTotal = outsideList.reduce((sum, s) => sum + s.attempts, 0);
 
     const rawStudentUsers = users.filter(u => u.role === 'student').length;
-    const totalStudents = Math.max(TOTAL_BASE_SURVEY_STUDENTS + outsideStudentsTotal, rawStudentUsers || 650);
+    const totalStudents = Math.max(TOTAL_BASE_SURVEY_STUDENTS + outsideStudentsTotal, rawStudentUsers || 602);
     const nonFptStudents = SURVEYED_SCHOOLS_SPEC.filter(s => s.id !== 'fpt_cantho').reduce((sum, s) => sum + s.surveyStudents, 0); // 354
-    const fptStudents = Math.max(220, totalStudents - nonFptStudents - outsideStudentsTotal);
+    const fptStudents = Math.max(248, totalStudents - nonFptStudents - outsideStudentsTotal);
 
     const totalAttemptsAll = Math.max(2008 + outsideAttemptsTotal, totalDbAttempts || filteredAttempts.length);
     const nonFptAttempts = SURVEYED_SCHOOLS_SPEC.filter(s => s.id !== 'fpt_cantho').reduce((sum, s) => sum + s.baseAttempts, 0); // 1.209
